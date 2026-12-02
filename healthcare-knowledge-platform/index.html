@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare Knowledge Platform</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Healthcare Knowledge Platform</h1>
+    <p>Plain-language health information you can search, save and share.</p>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search conditions, symptoms or tips, e.g. fever" aria-label="Search articles">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="alert" role="note">
+    <b>In an emergency, call your local emergency number right away.</b>
+    This site gives general education only. It does not diagnose or replace a doctor.
+  </div>
+
+  <nav class="tabs" aria-label="Views">
+    <button class="tab on" data-view="all">Library</button>
+    <button class="tab" data-view="saved">Saved <span id="savedCount">0</span></button>
+    <button class="tab" data-view="add">Add article</button>
+  </nav>
+
+  <div id="filters" class="chips" aria-label="Categories"></div>
+  <p id="count" class="mute"></p>
+  <section id="list" class="grid"></section>
+
+  <section id="addView" class="panel" hidden>
+    <h2>Add an article</h2>
+    <form id="form">
+      <label>Title<input name="title" required maxlength="80"></label>
+      <label>Category
+        <select name="category" id="catSelect"></select>
+      </label>
+      <label>Short summary<input name="summary" required maxlength="160"></label>
+      <label>Content (separate paragraphs with a blank line)<textarea name="body" rows="6" required></textarea></label>
+      <button class="primary" type="submit">Save article</button>
+      <p class="mute">Articles you add are stored only in this browser.</p>
+    </form>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <article>
+    <button class="close" id="dClose" aria-label="Close">Close</button>
+    <p id="dCat" class="mute"></p>
+    <h2 id="dTitle"></h2>
+    <div id="dBody"></div>
+    <div class="actions">
+      <button id="dSave"></button>
+      <button id="dCopy">Copy text</button>
+    </div>
+    <p class="mute small">General information only. Talk to a qualified health professional about your own situation.</p>
+  </article>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
